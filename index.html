@@ -103,13 +103,15 @@ el('favoriteToggle').addEventListener('click',e=>{e.stopPropagation();const c=ca
 document.querySelectorAll('.deck').forEach(b=>b.addEventListener('click',()=>{chooseDeck(b.dataset.deck);if(viewMode!=='cards')setMode(viewMode)}));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 el('how').addEventListener('click',()=>{const p=el('howPanel');p.dataset.open=p.dataset.open==='yes'?'no':'yes';p.hidden=p.dataset.open!=='yes'});
+['favoriteToggle','zoom','otherPhoto'].forEach(id=>el(id).addEventListener('click',e=>e.stopPropagation()));
+['favoriteToggle','zoom','otherPhoto'].forEach(id=>el(id).addEventListener('keydown',e=>e.stopPropagation()));
 el('zoom').addEventListener('click',()=>{const c=cards[order[index]],list=Array.isArray(c.images)&&c.images.length?c.images:(c.img?[c.img]:[]);if(list.length>1){photoZoomed=!photoZoomed;render();}else if(list.length){el('zoomImage').src=list[photoVariant%list.length];el('zoomLayer').classList.add('open');}});
 el('zoomClose').addEventListener('click',()=>el('zoomLayer').classList.remove('open'));
 el('zoomLayer').addEventListener('click',e=>{if(e.target===el('zoomLayer'))el('zoomLayer').classList.remove('open')});
 el('otherPhoto').addEventListener('click',()=>{const c=cards[order[index]];if(Array.isArray(c.images)&&c.images.length>1){photoVariant=(photoVariant+1)%c.images.length;photoZoomed=false;render()}});
 el('quizNext').addEventListener('click',nextQuiz);
 el('scene').addEventListener('click',e=>{if(e.target.closest('button'))return;flip()});
-el('scene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+el('scene').addEventListener('keydown',e=>{if(e.target.closest('button'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
 el('flip').addEventListener('click',flip);el('yes').addEventListener('click',()=>rate(true));el('no').addEventListener('click',()=>rate(false));
 el('prev').addEventListener('click',()=>move(-1));el('next').addEventListener('click',()=>move(1));
 el('shuffle').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}index=0;flipped=false;shuffled=true;render()});
