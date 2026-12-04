@@ -37,9 +37,9 @@ const diagnostics={"1":"Плоские мезотелиоциты выстила
 let deck='all', order=cards.map((_,i)=>i), index=0, flipped=false, known=new Set(), unknown=new Set(), shuffled=false;
 document.body.dataset.deck=deck;
 let viewMode='cards', photoVariant=0, photoZoomed=false, quizItems=[], quizIndex=0, quizScore=0, quizAnswered=false;
-let studyData={};try{const v3=localStorage.getItem('histoStudyStatsV3');const saved=JSON.parse(v3!==null?v3:(localStorage.getItem('histoStudyStatsV2')||'{}'));studyData=v3!==null?saved:Object.fromEntries(Object.entries(saved).filter(([id])=>Number(id)<=27));}catch(e){studyData={}};
-let favorites=new Set((()=>{try{const v3=localStorage.getItem('histoFavoritesV3');const saved=JSON.parse(v3!==null?v3:(localStorage.getItem('histoFavoritesV2')||'[]'));return v3!==null?saved:saved.filter(id=>Number(id)<=27)}catch(e){return []}})());
-function saveStudy(){localStorage.setItem('histoStudyStatsV3',JSON.stringify(studyData));localStorage.setItem('histoFavoritesV3',JSON.stringify([...favorites]));}
+let studyData={};try{const v3=localStorage.getItem('histoStudyStatsV3');const saved=JSON.parse(v3!==null?v3:(localStorage.getItem('histoStudyStatsV2')||'{}'));const source=saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{};studyData=v3!==null?source:Object.fromEntries(Object.entries(source).filter(([id])=>Number(id)<=27));}catch(e){studyData={}};
+let favorites=new Set((()=>{try{const v3=localStorage.getItem('histoFavoritesV3');const saved=JSON.parse(v3!==null?v3:(localStorage.getItem('histoFavoritesV2')||'[]'));const source=Array.isArray(saved)?saved:[];return v3!==null?source:source.filter(id=>Number(id)<=27)}catch(e){return []}})());
+function saveStudy(){try{localStorage.setItem('histoStudyStatsV3',JSON.stringify(studyData));localStorage.setItem('histoFavoritesV3',JSON.stringify([...favorites]));}catch(e){console.warn('Не удалось сохранить прогресс',e);}}
 const modeNames={cards:'Карточки',diagnostic:'Диагностические признаки',exam:'Экзамен без подсказок',favorites:'Избранное',stats:'Статистика'};
 const el=id=>document.getElementById(id);
 function deckCards(){return cards.map((c,i)=>({c,i})).filter(x=>deck==='all'||(deck==='first'?x.c.n<=27:x.c.n>=28));}
