@@ -68,10 +68,10 @@ function render(){
  updateDeckButtons();
 }
 function chooseDeck(next){
- deck=next;document.body.dataset.deck=next;order=currentIds();index=0;flipped=false;shuffled=false;render();
+ deck=next;document.body.dataset.deck=next;order=currentIds();index=0;flipped=false;photoZoomed=false;shuffled=false;render();
 }
 function flip(){flipped=!flipped;render()}
-function move(d){let n=index+d;if(n>=0&&n<order.length){index=n;flipped=false;render()}}
+function move(d){let n=index+d;if(n>=0&&n<order.length){index=n;flipped=false;photoZoomed=false;render()}}
 function rate(ok){let id=order[index];if(ok){known.add(id);unknown.delete(id);move(1)}else{unknown.add(id);known.delete(id);order.splice(index,1);const target=Math.min(index+3,order.length);order.splice(target,0,id);if(index>=order.length-1)index=0;flipped=false;render()}}
 function setMode(mode){viewMode=mode;flipped=false;el('howPanel').dataset.open='no';if(mode==='favorites'){order=currentIds().filter(i=>favorites.has(cards[i].n));index=0;shuffled=false;}else if(mode==='cards'||mode==='diagnostic'||mode==='exam'){order=currentIds();index=0;if(mode!=='cards')startQuiz(mode);}render();if(mode==='diagnostic'||mode==='exam')renderQuiz();}
 function shuffledOptions(correct){const pool=deckCards().map(x=>x.c).filter(c=>c.n!==correct.n);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}return [correct,...pool.slice(0,3)].sort(()=>Math.random()-.5)}
