@@ -1,0 +1,62 @@
+[
+  {
+    "card_id": 28,
+    "preparation": "Тимус",
+    "image": "images/card_28_01.jpg"
+  },
+  {
+    "card_id": 29,
+    "preparation": "Лимфатический узел",
+    "image": "images/card_29_02.jpg"
+  },
+  {
+    "card_id": 30,
+    "preparation": "Селезёнка",
+    "image": "images/card_30_03.jpg"
+  },
+  {
+    "card_id": 30,
+    "preparation": "Селезёнка",
+    "image": "images/card_30_04.jpg"
+  },
+  {
+    "card_id": 30,
+    "preparation": "Селезёнка",
+    "image": "images/card_30_05.jpg"
+  },
+  {
+    "card_id": 31,
+    "preparation": "Нёбная миндалина",
+    "image": "images/card_31_06.jpg"
+  },
+  {
+    "card_id": 49,
+    "preparation": "Гипофиз",
+    "image": "images/card_49_07.jpg"
+  },
+  {
+    "card_id": 50,
+    "preparation": "Надпочечник",
+    "image": "images/card_50_08.jpg"
+  },
+  {
+    "card_id": 51,
+    "preparation": "Щитовидная железа",
+    "image": "images/card_51_09.jpg"
+  },
+  {
+    "card_id": 52,
+    "preparation": "Паращитовидная железа",
+    "image": "images/card_52_10.jpg"
+  },
+  {
+    "card_id": 33,
+    "preparation": "Язык — листовидные сосочки",
+    "image": "images/card_33_11.jpg"
+  },
+  {
+    "card_id": 32,
+    "preparation": "Язык — нитевидные сосочки",
+    "image": "images/card_32_12.jpg"
+  }
+]
