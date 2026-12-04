@@ -108,7 +108,7 @@ el('zoomClose').addEventListener('click',()=>el('zoomLayer').classList.remove('o
 el('zoomLayer').addEventListener('click',e=>{if(e.target===el('zoomLayer'))el('zoomLayer').classList.remove('open')});
 el('otherPhoto').addEventListener('click',()=>{const c=cards[order[index]];if(Array.isArray(c.images)&&c.images.length>1){photoVariant=(photoVariant+1)%c.images.length;photoZoomed=false;render()}});
 el('quizNext').addEventListener('click',nextQuiz);
-el('scene').addEventListener('click',flip);
+el('scene').addEventListener('click',e=>{if(e.target.closest('button'))return;flip()});
 el('scene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
 el('flip').addEventListener('click',flip);el('yes').addEventListener('click',()=>rate(true));el('no').addEventListener('click',()=>rate(false));
 el('prev').addEventListener('click',()=>move(-1));el('next').addEventListener('click',()=>move(1));
